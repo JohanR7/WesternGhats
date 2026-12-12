@@ -1,0 +1,170 @@
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: -10%;
+  background-image: url('https://images.unsplash.com/photo-1607577069986-0afe85b8cca9?q=80&w=1800&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center 40%;
+  will-change: transform;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 18, 10, 0.52) 0%, rgba(8, 18, 10, 0.68) 55%, rgba(8, 18, 10, 0.93) 100%);
+}
+.hero-z {
+  position: relative;
+  z-index: 2;
+  padding-top: 56px;
+  padding-bottom: 64px;
+}
+@media (max-width: 480px) {
+  .hero-z {
+    padding-bottom: 110px;
+  }
+}
+.hero-logo-wrap {
+  margin-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.hero-logo-img {
+  height: 110px;
+  width: auto;
+  filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.5));
+  display: block;
+  margin: 0 auto;
+}
+.hero-logo-fallback {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: center;
+}
+.hero-logo-icon {
+  width: 60px;
+  height: 60px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-logo-icon svg {
+  width: 32px;
+  height: 32px;
+  fill: var(--forest);
+}
+.hero h1 {
+  font-family: var(--ff-d);
+  font-size: clamp(3rem, 6.5vw, 5.8rem);
+  font-weight: var(--fw-header);
+  line-height: 1.06;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+  margin-bottom: 24px;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold-lt);
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.hero-scroll span {
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(245, 240, 232, 0.38);
+}
+.scroll-line {
+  width: 1px;
+  height: 52px;
+  background: linear-gradient(to bottom, rgba(184, 147, 63, 0.8), transparent);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Logo hand-off to the navbar (animated by Hero.jsx → setupLogoDock).
+   .hero-logo-mark stays put and is used for measuring; .hero-logo-fly moves. */
+.hero-logo-mark {
+  display: block;
+}
+.hero-logo-fly {
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+/* Bottom-left call to action: short line + pre-book button.
+   Lines up with the navbar's left content edge. */
+.hero-cta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 72px;
+  z-index: 2;
+  max-width: var(--edge-max-width);
+  margin: 0 auto;
+  padding: 0 80px;
+  display: flex;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+.hero-cta-inner {
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  text-align: left;
+  pointer-events: auto;
+}
+.hero-cta p {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: rgba(245, 240, 232, 0.85);
+}
+@media (max-width: 1100px) {
+  .hero-cta {
+    padding: 0 40px;
+  }
+}
+/* Phones: sit above the centred scroll cue */
+@media (max-width: 600px) {
+  .hero-cta {
+    padding: 0 24px;
+    bottom: 120px;
+  }
+  .hero-cta p {
+    font-size: 1.1rem;
+  }
+}

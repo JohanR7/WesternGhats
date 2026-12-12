@@ -1,31 +1,40 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { gsap, ScrollTrigger } from '../lib/gsap'
+import { LOGOS } from '../lib/brand'
+import { scrollToSection } from '../lib/lenis'
 
-const LOGO_URL =
-  'https://raw.githubusercontent.com/azure-2k4/WesternGhatsBrochure/d2edb106ea36ae4d9b6fe6ae23cf4fe9aaed42e4/Jun%2010%2C%202026%2C%2011_58_03%20AM.png'
+// How many px of scroll it takes for the hero logo to fly into the navbar.
+const LOGO_DOCK_DISTANCE = 250
+
+// Class set on the navbar while the hero logo is still on its way up
+// (see navbar.css): hides the navbar logo and keeps the bar transparent.
+const NAV_UNDOCKED_CLASS = 'hero-logo-active'
 
 export default function Hero() {
   const heroRef = useRef(null)
   const bgRef = useRef(null)
   const logoWrapRef = useRef(null)
-  const eyebrowRef = useRef(null)
+  const logoMarkRef = useRef(null) // never transformed — used for measuring
+  const logoFlyRef = useRef(null) // the part that moves into the navbar
   const h1Ref = useRef(null)
-  const subRef = useRef(null)
-  const actionsRef = useRef(null)
+  const ctaRef = useRef(null)
   const scrollRef = useRef(null)
   const [logoError, setLogoError] = useState(false)
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       gsap.set(bgRef.current, { scale: 1.06 })
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+      // Re-measure scroll animations once the intro has settled (the logo
+      // wrapper is offset by the intro while it plays).
+      const tl = gsap.timeline({
+        defaults: { ease: 'power3.out' },
+        onComplete: () => ScrollTrigger.refresh(),
+      })
       tl.to(bgRef.current, { scale: 1, duration: 2.4 }, 0)
         .from(logoWrapRef.current, { opacity: 0, y: 20, duration: 0.8 }, 0.2)
-        .from(eyebrowRef.current, { opacity: 0, y: 16, duration: 0.7 }, 0.45)
-        .from(h1Ref.current, { opacity: 0, y: 28, duration: 0.9 }, 0.6)
-        .from(subRef.current, { opacity: 0, y: 20, duration: 0.8 }, 0.85)
-        .from(actionsRef.current, { opacity: 0, y: 16, duration: 0.7 }, 1.05)
-        .from(scrollRef.current, { opacity: 0, duration: 0.8 }, 1.3)
+        .from(h1Ref.current, { opacity: 0, y: 28, duration: 0.9 }, 0.5)
+        .from(ctaRef.current, { opacity: 0, y: 20, duration: 0.8 }, 0.9)
+        .from(scrollRef.current, { opacity: 0, duration: 0.8 }, 1.2)
 
       gsap.to(bgRef.current, {
         yPercent: 14,
@@ -38,7 +47,18 @@ export default function Hero() {
         },
       })
     }, heroRef)
-    return () => ctx.revert()
+
+    const cleanupDock = setupLogoDock({
+      hero: heroRef.current,
+      mark: logoMarkRef.current,
+      fly: logoFlyRef.current,
+      ctx,
+    })
+
+    return () => {
+      cleanupDock()
+      ctx.revert()
+    }
   }, [])
 
   return (
@@ -46,44 +66,46 @@ export default function Hero() {
       <div className="hero-bg" ref={bgRef} />
       <div className="hero-z">
         <div className="hero-logo-wrap" ref={logoWrapRef}>
-          {!logoError ? (
-            <img
-              src={LOGO_URL}
-              alt="Atmranya"
-              className="hero-logo-img"
-              onError={() => setLogoError(true)}
-            />
-          ) : (
-            <div className="hero-logo-fallback">
-              <div className="hero-logo-icon">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 2C8 2 4 5.5 4 10c0 3 1.5 5.5 4 7v3h8v-3c2.5-1.5 4-4 4-7 0-4.5-4-8-8-8zm0 2c3.3 0 6 2.7 6 6 0 2.3-1.2 4.3-3 5.5l-.8.5H9.8l-.8-.5C7.2 14.3 6 12.3 6 10c0-3.3 2.7-6 6-6z" />
-                  <path d="M10 7c0 2-2 4-2 4s2-.5 4-.5 4 .5 4 .5-2-2-2-4-1-1-2-1-2 0-2 1z" />
-                </svg>
-              </div>
+          <div className="hero-logo-mark" ref={logoMarkRef}>
+            <div className="hero-logo-fly" ref={logoFlyRef}>
+              {!logoError ? (
+                <img
+                  src={LOGOS.submarkInverse}
+                  alt="Atmranya"
+                  className="hero-logo-img"
+                  onError={() => setLogoError(true)}
+                />
+              ) : (
+                <div className="hero-logo-fallback">
+                  <div className="hero-logo-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M12 2C8 2 4 5.5 4 10c0 3 1.5 5.5 4 7v3h8v-3c2.5-1.5 4-4 4-7 0-4.5-4-8-8-8zm0 2c3.3 0 6 2.7 6 6 0 2.3-1.2 4.3-3 5.5l-.8.5H9.8l-.8-.5C7.2 14.3 6 12.3 6 10c0-3.3 2.7-6 6-6z" />
+                      <path d="M10 7c0 2-2 4-2 4s2-.5 4-.5 4 .5 4 .5-2-2-2-4-1-1-2-1-2 0-2 1z" />
+                    </svg>
+                  </div>
+                </div>
+              )}
             </div>
-          )}
-          <span className="hero-logo-name">Atmranya</span>
-        </div>
-        <div className="hero-eyebrow" ref={eyebrowRef}>
-          A Cultural Preservation Initiative · 2026
+          </div>
         </div>
         <h1 ref={h1Ref}>
-          Keeping the <em>Forest&rsquo;s Stories</em>
-          <br />
-          Alive, for Generations
+          Worth the <em>wild!</em>
         </h1>
-        <p className="hero-sub" ref={subRef}>
-          A community-rooted effort to preserve the recipes, craftsmanship, and living
-          traditions of the Atmranya — carried by the tribal communities who have kept
-          them for centuries, and shared with the world before they are lost.
-        </p>
-        <div className="hero-actions" ref={actionsRef}>
-          <a href="#contact" className="btn-gold">
-            Become a Cultural Steward
-          </a>
-          <a href="#products" className="btn-ghost">
-            Explore the Heritage Collection
+      </div>
+
+      {/* Bottom-right: short line + pre-book button */}
+      <div className="hero-cta" ref={ctaRef}>
+        <div className="hero-cta-inner">
+          <p>Wild honey and forest pickles, made by the communities who know the forest.</p>
+          <a
+            href="#products"
+            className="btn-gold"
+            onClick={(e) => {
+              e.preventDefault()
+              scrollToSection('#products')
+            }}
+          >
+            Pre-book now
           </a>
         </div>
       </div>
@@ -93,4 +115,70 @@ export default function Hero() {
       </div>
     </section>
   )
+}
+
+/**
+ * Scroll-linked hand-off of the hero logo into the navbar.
+ *
+ * Over the first LOGO_DOCK_DISTANCE px of scroll, the hero logo moves and
+ * scales until it sits exactly on top of the (hidden) navbar logo. At that
+ * point they swap: the hero copy hides and the navbar copy shows. Scrolling
+ * back up reverses it. Positions are re-measured on every ScrollTrigger
+ * refresh (resize, fonts/images loading), so it lands correctly at any width.
+ */
+function setupLogoDock({ hero, mark, fly, ctx }) {
+  const nav = document.querySelector('.site-nav')
+  const navBrand = nav?.querySelector('.site-nav-brand')
+  if (!hero || !mark || !fly || !nav || !navBrand) return () => {}
+
+  function setDocked(docked) {
+    nav.classList.toggle(NAV_UNDOCKED_CLASS, !docked)
+    gsap.set(fly, { autoAlpha: docked ? 0 : 1 })
+  }
+  const sync = (self) => setDocked(self.progress >= 1)
+  setDocked(false)
+
+  const range = { trigger: hero, start: 'top top', end: `+=${LOGO_DOCK_DISTANCE}` }
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  ctx.add(() => {
+    if (reduceMotion) {
+      // No flight — just swap once the same scroll distance has passed.
+      ScrollTrigger.create({ ...range, onUpdate: sync, onRefresh: sync })
+      return
+    }
+
+    // `mark` is never transformed, so its box is the logo's resting spot.
+    // The navbar logo is position: fixed, so its box doesn't depend on scroll.
+    function measure() {
+      const target = (
+        navBrand.querySelector('img, .site-nav-brand-fallback') || navBrand
+      ).getBoundingClientRect()
+      const from = mark.getBoundingClientRect()
+      const fromCenterY = from.top + window.scrollY + from.height / 2 // page coords
+      return {
+        x: target.left + target.width / 2 - (from.left + from.width / 2),
+        // By the end of the range the page has scrolled LOGO_DOCK_DISTANCE px,
+        // which already carries the logo that far up — move it the rest.
+        y: target.top + target.height / 2 - (fromCenterY - LOGO_DOCK_DISTANCE),
+        scale: target.height / from.height,
+      }
+    }
+
+    gsap.to(fly, {
+      x: () => measure().x,
+      y: () => measure().y,
+      scale: () => measure().scale,
+      ease: 'none',
+      scrollTrigger: {
+        ...range,
+        scrub: true,
+        invalidateOnRefresh: true,
+        onUpdate: sync,
+        onRefresh: sync,
+      },
+    })
+  })
+
+  return () => nav.classList.remove(NAV_UNDOCKED_CLASS)
 }

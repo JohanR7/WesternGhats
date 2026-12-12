@@ -1,9 +1,7 @@
 import { useState } from 'react'
 import Reveal from '../components/Reveal'
 import RevealGroup from '../components/RevealGroup'
-
-const LOGO_URL =
-  'https://raw.githubusercontent.com/azure-2k4/WesternGhatsBrochure/d2edb106ea36ae4d9b6fe6ae23cf4fe9aaed42e4/Jun%2010%2C%202026%2C%2011_58_03%20AM.png'
+import { LOGOS } from '../lib/brand'
 
 const PILLARS = [
   { title: 'Ethical Foundation', body: 'Government-guided practices that protect community interests' },
@@ -35,7 +33,7 @@ export default function Community() {
               <div className="logo-card">
                 {!logoError ? (
                   <img
-                    src={LOGO_URL}
+                    src={LOGOS.submark}
                     style={{ height: 56, width: 'auto' }}
                     alt="Atmranya"
                     loading="lazy"

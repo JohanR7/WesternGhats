@@ -1,5 +1,9 @@
 /* ── Admin Portal Design System ───────────────────────────────────────────── */
-:root {
+/* Scoped to the admin's two root elements (login screen + logged-in layout).
+   This file is bundled with the storefront CSS, so declaring these on :root
+   would override the storefront's --ff-d / --ff-b on every page. */
+.adm-login-wrap,
+.adm-layout {
   --adm-bg:       #0f1117;
   --adm-surface:  #1a1d26;
   --adm-surface2: #22263a;

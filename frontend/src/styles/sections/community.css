@@ -1,0 +1,69 @@
+/* ── KIRTADS ── */
+.kit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 80px;
+  align-items: start;
+}
+.logo-card {
+  background: var(--cream);
+  border: 1px solid var(--sand);
+  border-radius: 2px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+.logo-card h4 {
+  font-family: var(--ff-d);
+  font-size: 1.2rem;
+  font-weight: var(--fw-subhead);
+  color: var(--forest);
+}
+.logo-card p {
+  font-size: 0.76rem;
+  color: var(--text-soft);
+}
+.kit-sep {
+  text-align: center;
+  color: var(--gold);
+  font-size: 1.4rem;
+  padding: 4px 0;
+}
+.pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 28px;
+}
+.pillar {
+  background: var(--cream);
+  padding: 18px 20px;
+  border-left: 3px solid var(--sage);
+  border-radius: 0 2px 2px 0;
+}
+.pillar h5 {
+  font-size: 0.8rem;
+  font-weight: var(--fw-subhead);
+  color: var(--forest);
+  margin-bottom: 4px;
+}
+.pillar p {
+  font-size: 0.73rem;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .kit-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+@media (max-width: 600px) {
+  .pillars {
+    grid-template-columns: 1fr;
+  }
+}

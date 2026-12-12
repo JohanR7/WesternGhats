@@ -28,7 +28,7 @@
 .pay-brand-name {
   font-family: var(--ff-d);
   font-size: 1.15rem;
-  font-weight: 500;
+  font-weight: var(--fw-subhead);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--forest);
@@ -48,7 +48,7 @@
 .pay-heading {
   font-family: var(--ff-d);
   font-size: 1.6rem;
-  font-weight: 500;
+  font-weight: var(--fw-header);
   color: var(--forest);
   margin-bottom: 8px;
 }
@@ -67,7 +67,7 @@
 }
 .pay-order-ref strong {
   color: var(--forest);
-  font-weight: 600;
+  font-weight: var(--fw-subhead);
 }
 
 .pay-items {
@@ -89,7 +89,7 @@
 }
 .pay-item-name {
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: var(--fw-subhead);
   color: var(--text-dark);
 }
 .pay-item-meta {
@@ -125,7 +125,7 @@
 }
 .pay-summary-row.paid span:last-child {
   color: var(--sage);
-  font-weight: 600;
+  font-weight: var(--fw-subhead);
 }
 .pay-summary-row.due {
   border-top: 1px solid var(--sand);
@@ -133,13 +133,13 @@
   padding-top: 14px;
 }
 .pay-summary-row.due span:first-child {
-  font-weight: 600;
+  font-weight: var(--fw-subhead);
   color: var(--forest);
 }
 .pay-summary-row.due span:last-child {
   font-family: var(--ff-d);
   font-size: 1.6rem;
-  font-weight: 500;
+  font-weight: var(--fw-subhead);
   color: var(--forest);
 }
 
@@ -152,7 +152,7 @@
   border-radius: 6px;
   font-family: var(--ff-b);
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: var(--fw-subhead);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
@@ -216,7 +216,7 @@
 }
 .pay-order-label {
   font-size: 0.6rem;
-  font-weight: 600;
+  font-weight: var(--fw-subhead);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--text-soft);
@@ -225,14 +225,14 @@
 .pay-order-id {
   font-family: var(--ff-d);
   font-size: 1.4rem;
-  font-weight: 500;
+  font-weight: var(--fw-subhead);
   color: var(--forest);
 }
 .pay-track-link {
   display: inline-block;
   margin-top: 4px;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: var(--fw-subhead);
   letter-spacing: 0.04em;
   color: var(--gold);
   text-decoration: none;

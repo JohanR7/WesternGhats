@@ -1,0 +1,283 @@
+/* ── NAVBAR ── */
+/* Layout: [ left links ] [ logo ] [ right links · auth · cart ]
+   A 1fr / auto / 1fr grid keeps the logo truly centred even though
+   the right side is wider than the left. */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: transparent;
+  box-shadow: none;
+  transition: background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+}
+.site-nav.scrolled {
+  background: rgba(31, 53, 37, 0.92);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.site-nav-inner {
+  max-width: var(--edge-max-width);
+  margin: 0 auto;
+  padding: 0 80px;
+  height: 76px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+/* ── Left / right groups ── */
+.site-nav-left {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+/* Brand name, far left */
+.site-nav-wordmark {
+  color: var(--cream);
+  font-family: var(--ff-d);
+  font-size: 1rem;
+  font-weight: var(--fw-header);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.site-nav-wordmark:hover {
+  color: var(--gold-lt);
+}
+.site-nav-right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+/* ── Centre logo ── */
+.site-nav-brand {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.site-nav-brand img {
+  height: 52px;
+  width: auto;
+  display: block;
+}
+.site-nav-brand-fallback {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+/* ── Links ── */
+.site-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.site-nav-links a,
+.site-nav-mobile a {
+  color: rgba(245, 240, 232, 0.82);
+  font-family: var(--ff-b);
+  font-size: 0.76rem;
+  font-weight: var(--fw-subhead);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.site-nav-links a:hover,
+.site-nav-mobile a:hover {
+  color: var(--gold-lt);
+}
+
+/* ── Login / Sign up (placeholder) ── */
+.nav-auth-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: rgba(245, 240, 232, 0.82);
+  font-family: var(--ff-b);
+  font-size: 0.76rem;
+  font-weight: var(--fw-subhead);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.nav-auth-btn:hover {
+  color: var(--gold-lt);
+}
+
+/* ── Cart ── */
+.nav-cart-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 240, 232, 0.32);
+  background: transparent;
+  color: var(--cream);
+  font-family: var(--ff-b);
+  font-size: 0.74rem;
+  font-weight: var(--fw-subhead);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.nav-cart-btn:hover {
+  border-color: var(--gold-lt);
+  color: var(--gold-lt);
+}
+.nav-cart-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.nav-cart-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--gold);
+  color: var(--forest);
+  font-size: 0.66rem;
+  font-weight: var(--fw-header);
+}
+
+/* ── Hamburger (mobile only) ── */
+.site-nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.site-nav-toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--cream);
+  transition: transform 0.25s, opacity 0.25s;
+}
+.site-nav-toggle.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.site-nav-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.site-nav-toggle.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── Mobile dropdown (hidden on desktop) ── */
+.site-nav-mobile {
+  display: none;
+}
+
+/* Tighter spacing before the bar gets crowded */
+@media (max-width: 1100px) {
+  .site-nav-inner {
+    padding: 0 40px;
+  }
+  .site-nav-links {
+    gap: 24px;
+  }
+  .site-nav-left,
+  .site-nav-right {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-nav-inner {
+    padding: 0 24px;
+    height: 68px;
+  }
+  .site-nav-brand img {
+    height: 44px;
+  }
+
+  /* Desktop links + auth move into the dropdown */
+  .site-nav-links,
+  .site-nav-wordmark,
+  .site-nav-right .nav-auth-btn {
+    display: none;
+  }
+  .site-nav-toggle {
+    display: flex;
+  }
+
+  /* Cart becomes icon + count only */
+  .nav-cart-btn {
+    padding: 9px 11px;
+  }
+  .nav-cart-btn span:not(.nav-cart-count) {
+    display: none;
+  }
+
+  .site-nav-mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--forest);
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 24px;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+  .site-nav-mobile.open {
+    max-height: 400px;
+    padding: 12px 24px 22px;
+  }
+  .site-nav-mobile a,
+  .site-nav-mobile .nav-auth-btn {
+    width: 100%;
+    text-align: left;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(245, 240, 232, 0.08);
+  }
+  .site-nav-mobile .nav-auth-btn {
+    border-bottom: none;
+  }
+
+  .site-nav.scrolled,
+  .site-nav.menu-open {
+    background: rgba(31, 53, 37, 0.96);
+    backdrop-filter: blur(10px);
+  }
+}
+/* ── Hero logo hand-off ──
+   Hero.jsx sets .hero-logo-active while its logo is still flying up into the
+   bar. Until it lands: hide the navbar's own logo, and keep the bar transparent
+   so the flying logo isn't covered (but not while the mobile menu is open). */
+.site-nav.hero-logo-active .site-nav-brand > * {
+  visibility: hidden;
+}
+.site-nav.hero-logo-active:not(.menu-open) {
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}

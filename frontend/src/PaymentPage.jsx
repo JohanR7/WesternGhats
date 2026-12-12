@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import './styles/payment.css'
+import { LOGOS } from './lib/brand'
 
 const API = 'http://localhost:3002'
-
-const LOGO_URL =
-  'https://raw.githubusercontent.com/azure-2k4/WesternGhatsBrochure/d2edb106ea36ae4d9b6fe6ae23cf4fe9aaed42e4/Jun%2010%2C%202026%2C%2011_58_03%20AM.png'
 
 // Shown when the API hasn't been wired up to return line-item detail yet.
 const PLACEHOLDER_ITEMS = [
@@ -23,7 +21,7 @@ function Brand() {
   return (
     <div className="pay-brand">
       {!logoError ? (
-        <img src={LOGO_URL} alt="Atmranya" onError={() => setLogoError(true)} />
+        <img src={LOGOS.submark} alt="Atmranya" onError={() => setLogoError(true)} />
       ) : (
         <span className="pay-brand-fallback">🌿</span>
       )}

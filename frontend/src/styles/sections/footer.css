@@ -1,0 +1,61 @@
+/* ── FOOTER ── */
+.wg-footer {
+  background: var(--text-dark);
+  padding: 44px 80px 32px;
+}
+.footer-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.footer-logo-img {
+  height: 36px;
+  width: auto;
+}
+.footer-logo-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.footer-logo-icon svg {
+  width: 17px;
+  height: 17px;
+  fill: var(--forest);
+}
+.footer-name {
+  font-family: var(--ff-d);
+  font-size: 0.95rem;
+  font-weight: var(--fw-subhead);
+  letter-spacing: 0.1em;
+  color: var(--cream);
+  text-transform: uppercase;
+}
+.footer-tag {
+  font-family: var(--ff-d);
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--gold-lt);
+}
+.footer-copy {
+  font-size: 0.7rem;
+  color: rgba(245, 240, 232, 0.28);
+}
+
+@media (max-width: 900px) {
+  .footer-inner {
+    padding: 44px 32px 32px;
+  }
+}

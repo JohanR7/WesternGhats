@@ -1,0 +1,139 @@
+/* ── MANUFACTURING / SUPPLY CHAIN ── */
+.msc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 56px;
+  position: relative;
+}
+.msc-step {
+  padding: 32px 24px;
+  position: relative;
+  border-right: 1px solid var(--sand);
+}
+.msc-step:last-child {
+  border-right: none;
+}
+.msc-num {
+  font-family: var(--ff-d);
+  font-size: 2.4rem;
+  font-weight: var(--fw-header);
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.msc-step h4 {
+  font-family: var(--ff-d);
+  font-size: 1.15rem;
+  font-weight: var(--fw-subhead);
+  color: var(--forest);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+.msc-step p {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+.msc-list {
+  list-style: none;
+  margin-top: 8px;
+}
+.msc-list li {
+  font-size: 0.74rem;
+  color: var(--text-mid);
+  padding: 4px 0 4px 16px;
+  position: relative;
+  line-height: 1.5;
+}
+.msc-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 6px;
+  height: 1px;
+  background: var(--gold);
+}
+.msc-arrow {
+  position: absolute;
+  right: -9px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  color: var(--gold);
+  font-size: 1.2rem;
+  background: var(--cream);
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+.msc-foot {
+  margin-top: 48px;
+  padding: 32px 40px;
+  background: var(--forest);
+  border-radius: 2px;
+  text-align: center;
+}
+.msc-foot p {
+  font-family: var(--ff-d);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: rgba(245, 240, 232, 0.85);
+  line-height: 1.7;
+}
+.msc-agreement {
+  margin-top: 28px;
+  padding: 32px 36px;
+  background: var(--cream);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 2px 2px 0;
+}
+.msc-agreement h4 {
+  font-family: var(--ff-d);
+  font-size: 1.2rem;
+  color: var(--forest);
+  margin-bottom: 10px;
+}
+.msc-agreement p {
+  font-size: 0.88rem;
+  color: var(--text-mid);
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+.msc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.msc-tag {
+  font-size: 0.7rem;
+  font-weight: var(--fw-subhead);
+  letter-spacing: 0.08em;
+  background: rgba(184, 147, 63, 0.14);
+  color: var(--earth);
+  padding: 6px 14px;
+  border-radius: 1px;
+}
+
+@media (max-width: 900px) {
+  .msc-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .msc-step {
+    border-right: none;
+    border-bottom: 1px solid var(--sand);
+  }
+  .msc-arrow {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .msc-grid {
+    grid-template-columns: 1fr;
+  }
+}

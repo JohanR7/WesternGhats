@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import Reveal from '../components/Reveal'
-
-const LOGO_URL =
-  'https://raw.githubusercontent.com/azure-2k4/WesternGhatsBrochure/d2edb106ea36ae4d9b6fe6ae23cf4fe9aaed42e4/Jun%2010%2C%202026%2C%2011_58_03%20AM.png'
+import { LOGOS } from '../lib/brand'
 
 export default function Contact() {
   const [logoError, setLogoError] = useState(false)
@@ -43,7 +41,7 @@ export default function Contact() {
           <Reveal delay={0.2} className="contact-brand">
             {!logoError && (
               <img
-                src={LOGO_URL}
+                src={LOGOS.submark}
                 alt="Atmranya"
                 className="contact-brand-img"
                 onError={() => setLogoError(true)}

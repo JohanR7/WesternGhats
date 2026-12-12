@@ -1,7 +1,6 @@
 import { useState } from 'react'
+import { LOGOS } from '../lib/brand'
 
-const LOGO_URL =
-  'https://raw.githubusercontent.com/azure-2k4/WesternGhatsBrochure/d2edb106ea36ae4d9b6fe6ae23cf4fe9aaed42e4/Jun%2010%2C%202026%2C%2011_58_03%20AM.png'
 
 export default function Footer() {
   const [logoError, setLogoError] = useState(false)
@@ -12,7 +11,7 @@ export default function Footer() {
         <div className="footer-left">
           {!logoError ? (
             <img
-              src={LOGO_URL}
+              src={LOGOS.submarkInverse}
               alt="Atmranya"
               className="footer-logo-img"
               onError={() => setLogoError(true)}

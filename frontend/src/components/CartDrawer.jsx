@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { PhoneInput } from 'react-international-phone'
 import 'react-international-phone/style.css'
 import { useCart } from '../context/CartContext'
+import { LOGOS, absoluteUrl } from '../lib/brand'
 
 const API = 'http://localhost:3002'
 const PREBOOKING_PER_ITEM = 99
@@ -137,7 +138,7 @@ function CheckoutView() {
         currency: 'INR',
         name: 'Atmranya',
         description: 'Pre-booking — Heritage Collection',
-        image: 'https://raw.githubusercontent.com/azure-2k4/WesternGhatsBrochure/d2edb106ea36ae4d9b6fe6ae23cf4fe9aaed42e4/Jun%2010%2C%202026%2C%2011_58_03%20AM.png',
+        image: absoluteUrl(LOGOS.submark),
         order_id: data.razorpayOrderId,
         prefill: {
           name: form.name,

@@ -1,0 +1,131 @@
+.wg-page {
+  background: var(--ivory);
+  color: var(--text-dark);
+  font-family: var(--ff-b);
+  font-size: 16px;
+}
+
+/* ── BROCHURE FEEL: wide margins, generous spacing, print-like rules ── */
+.page-rule {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--sand) 20%, var(--sand) 80%, transparent);
+}
+.section-wrap {
+  padding: 100px 80px;
+  scroll-margin-top: 88px;
+}
+.section-wrap.dark {
+  background: var(--forest);
+}
+.section-wrap.cream {
+  background: var(--cream);
+}
+.section-wrap.ivory {
+  background: var(--ivory);
+}
+.section-wrap.bark {
+  background: var(--bark);
+}
+.inner {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+/* TYPOGRAPHY SYSTEM */
+.eyebrow {
+  font-size: 0.65rem;
+  font-weight: var(--fw-subhead);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.eyebrow.lt {
+  color: var(--gold-lt);
+}
+.display {
+  font-family: var(--ff-d);
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: var(--fw-header);
+  line-height: 1.12;
+  color: var(--forest);
+}
+.display em {
+  font-style: italic;
+  color: var(--gold);
+}
+.display.on-dark {
+  color: var(--cream);
+}
+.display.on-dark em {
+  color: var(--gold-lt);
+}
+.rule {
+  width: 48px;
+  height: 2px;
+  background: var(--gold);
+  margin: 20px 0 28px;
+}
+.rule.center {
+  margin: 20px auto 28px;
+}
+.body-text {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--text-mid);
+  max-width: 680px;
+}
+.body-text.on-dark {
+  color: rgba(245, 240, 232, 0.75);
+}
+.body-text p + p {
+  margin-top: 16px;
+}
+
+/* ── BUTTONS (shared) ── */
+.btn-gold {
+  padding: 15px 44px;
+  background: var(--gold);
+  color: var(--forest);
+  font-family: var(--ff-b);
+  font-size: 0.8rem;
+  font-weight: var(--fw-subhead);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-gold:hover {
+  background: var(--gold-lt);
+  transform: translateY(-2px);
+}
+.btn-ghost {
+  padding: 15px 44px;
+  background: transparent;
+  border: 1px solid rgba(245, 240, 232, 0.38);
+  color: var(--cream);
+  font-family: var(--ff-b);
+  font-size: 0.8rem;
+  font-weight: var(--fw-subhead);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: border-color 0.2s, color 0.2s;
+  display: inline-block;
+}
+.btn-ghost:hover {
+  border-color: var(--gold-lt);
+  color: var(--gold-lt);
+}
+
+@media (max-width: 900px) {
+  .section-wrap {
+    padding: 80px 32px;
+  }
+}

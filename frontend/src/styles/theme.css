@@ -1,0 +1,72 @@
+/* ── THEME: colour palette + fonts ── */
+
+/* Brand typeface: Creato Display (SIL OFL 1.1 — see /public/fonts).
+   Files are used unmodified, as downloaded. */
+@font-face {
+  font-family: 'Creato Display';
+  src: url('/fonts/CreatoDisplay-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Creato Display';
+  src: url('/fonts/CreatoDisplay-RegularItalic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Creato Display';
+  src: url('/fonts/CreatoDisplay-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Creato Display';
+  src: url('/fonts/CreatoDisplay-MediumItalic.otf') format('opentype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Creato Display';
+  src: url('/fonts/CreatoDisplay-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Creato Display';
+  src: url('/fonts/CreatoDisplay-BoldItalic.otf') format('opentype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --forest: #1f3525;
+  --bark: #3b2a1a;
+  --moss: #4a6741;
+  --sage: #7a9e6e;
+  --earth: #6b4c2a;
+  --cream: #F5F0E6;
+  --ivory: #F5F0E6;
+  --gold: #b8933f;
+  --gold-lt: #d4aa5a;
+  --sand: #e8dcc8;
+  --text-dark: #1a1510;
+  --text-mid: #3d3228;
+  --text-soft: #7a6e60;
+
+  /* Fonts — brand guidelines: one typeface, three weights */
+  --ff-d: 'Creato Display', system-ui, sans-serif; /* display: headings, numbers, prices */
+  --ff-b: 'Creato Display', system-ui, sans-serif; /* body: paragraphs, UI */
+  --fw-header: 700; /* Bold */
+  --fw-subhead: 500; /* Medium */
+  --fw-body: 400; /* Regular */
+
+  /* Layout: outer width shared by the navbar and the hero CTA so their edges line up */
+  --edge-max-width: 1260px;
+}

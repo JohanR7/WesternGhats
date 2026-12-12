@@ -1,0 +1,64 @@
+/* ── TIMELINE ── */
+.tl-steps {
+  position: relative;
+  margin-top: 60px;
+  padding-left: 48px;
+}
+.tl-line {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(184, 147, 63, 0.28);
+  transform-origin: top;
+}
+.tl-line-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--gold-lt);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+.tl-step {
+  position: relative;
+  padding: 0 0 52px 44px;
+}
+.tl-step:last-child {
+  padding-bottom: 0;
+}
+.tl-dot {
+  position: absolute;
+  left: -42.5px;
+  top: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid var(--forest);
+  box-shadow: 0 0 0 3px rgba(184, 147, 63, 0.28);
+}
+.tl-num {
+  font-size: 0.62rem;
+  font-weight: var(--fw-subhead);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  margin-bottom: 7px;
+}
+.tl-title {
+  font-family: var(--ff-d);
+  font-size: 1.5rem;
+  font-weight: var(--fw-subhead);
+  color: var(--cream);
+  margin-bottom: 9px;
+}
+.tl-body {
+  font-size: 0.88rem;
+  color: rgba(245, 240, 232, 0.62);
+  line-height: 1.72;
+  max-width: 540px;
+}
