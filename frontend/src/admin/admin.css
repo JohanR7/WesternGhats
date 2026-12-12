@@ -758,10 +758,3 @@
   color: #dc2626;
 }
 
-.checkout-secure-note {
-  text-align: center;
-  font-size: 0.7rem;
-  color: var(--text-soft);
-  margin-top: 12px;
-  line-height: 1.5;
-}

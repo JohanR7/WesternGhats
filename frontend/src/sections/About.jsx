@@ -11,7 +11,7 @@ export default function About() {
               alt="Atmranya forest"
               loading="lazy"
             />
-            <div className="about-img-cap">Atmranya, Kerala · UNESCO Biodiversity Hotspot</div>
+            <div className="about-img-cap">Western Ghats, Kerala · UNESCO Biodiversity Hotspot</div>
           </Reveal>
           <Reveal delay={0.1} className="about-text">
             <div className="eyebrow">Our Purpose</div>
@@ -22,7 +22,7 @@ export default function About() {
             <div className="rule" />
             <div className="body-text">
               <p>
-                Deep in the Atmranya, tribal communities carry centuries of forest
+                Deep in the Western Ghats, tribal communities carry centuries of forest
                 knowledge — recipes, harvesting practices, and craft passed down through
                 generations. Almost none of it has ever been documented, shared, or given the
                 recognition it deserves.

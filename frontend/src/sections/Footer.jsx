@@ -30,7 +30,7 @@ export default function Footer() {
             <div className="footer-tag">&ldquo;Every purchase preserves a tradition.&rdquo;</div>
           </div>
         </div>
-        <div className="footer-copy">© 2026 Atmranya · Confidential Investor Document · Kerala, India</div>
+        <div className="footer-copy">© 2026 Atmranya · All Rights Reserved</div>
       </div>
     </footer>
   )

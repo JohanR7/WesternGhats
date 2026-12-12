@@ -42,7 +42,7 @@ export default function Hero() {
   }, [])
 
   return (
-    <section className="hero" ref={heroRef}>
+    <section className="hero" id="home" ref={heroRef}>
       <div className="hero-bg" ref={bgRef} />
       <div className="hero-z">
         <div className="hero-logo-wrap" ref={logoWrapRef}>

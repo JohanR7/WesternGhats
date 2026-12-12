@@ -5,7 +5,6 @@ const CartContext = createContext(null)
 export function CartProvider({ children }) {
   const [items, setItems] = useState([])
   const [isOpen, setIsOpen] = useState(false)
-  const [isMinimized, setIsMinimized] = useState(false)
   const [view, setView] = useState('cart')
 
   function addItem(product) {
@@ -22,7 +21,6 @@ export function CartProvider({ children }) {
     // interrupted while browsing more products.
     if (isFirstAdd) {
       setIsOpen(true)
-      setIsMinimized(false)
     }
   }
 
@@ -45,21 +43,11 @@ export function CartProvider({ children }) {
 
   function openCart() {
     setIsOpen(true)
-    setIsMinimized(false)
   }
 
   function closeCart() {
     setIsOpen(false)
     setView('cart')
-  }
-
-  function minimizeCart() {
-    setIsMinimized(true)
-  }
-
-  function expandCart() {
-    setIsOpen(true)
-    setIsMinimized(false)
   }
 
   const totalItems = useMemo(() => items.reduce((sum, i) => sum + i.qty, 0), [items])
@@ -74,13 +62,10 @@ export function CartProvider({ children }) {
     totalItems,
     totalPrice,
     isOpen,
-    isMinimized,
     view,
     setView,
     openCart,
     closeCart,
-    minimizeCart,
-    expandCart,
   }
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

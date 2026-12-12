@@ -1,5 +1,6 @@
 import CartButton from './components/CartButton'
 import CartDrawer from './components/CartDrawer'
+import Navbar from './components/Navbar'
 import TaglineBanner from './components/TaglineBanner'
 import { CartProvider } from './context/CartContext'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
@@ -23,6 +24,7 @@ function StorePage() {
 
   return (
     <CartProvider>
+      <Navbar />
       <div className="wg-page">
         <Hero />
         <StatsBand />

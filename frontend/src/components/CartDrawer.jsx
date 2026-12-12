@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { PhoneInput } from 'react-international-phone'
+import 'react-international-phone/style.css'
 import { useCart } from '../context/CartContext'
 
 const API = 'http://localhost:3002'
@@ -48,10 +50,6 @@ function CartView() {
 
       {/* Prebooking breakdown */}
       <div className="cart-prebook-info">
-        <div className="cart-prebook-row">
-          <span>Cart Total</span>
-          <span>{formatPrice(totalPrice)}</span>
-        </div>
         <div className="cart-prebook-row highlight">
           <span>Pay Now (Pre-booking)</span>
           <span className="prebook-amt">{formatPrice(prebookingTotal)}</span>
@@ -66,8 +64,12 @@ function CartView() {
       </div>
 
       <div className="cart-summary">
+        <div className="cart-total-row">
+          <span>Subtotal</span>
+          <span className="cart-total-val">{formatPrice(totalPrice)}</span>
+        </div>
         <button type="button" className="btn-gold cart-checkout-btn" onClick={() => setView('checkout')}>
-          Pre-book Now — {formatPrice(prebookingTotal)}
+          Pre-book Now
         </button>
       </div>
     </>
@@ -77,7 +79,7 @@ function CartView() {
 // ── Checkout View ─────────────────────────────────────────────────────────────
 function CheckoutView() {
   const { items, totalPrice, setView, clearCart } = useCart()
-  const [form, setForm] = useState({ name: '', whatsapp: '', email: '', address: '' })
+  const [form, setForm] = useState({ name: '', phone: '', email: '', address: '' })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState(null)
@@ -86,10 +88,16 @@ function CheckoutView() {
   const remaining = totalPrice - prebookingTotal
 
   const isValid =
-    form.name.trim() && form.whatsapp.trim() && form.email.trim() && form.address.trim()
+    form.name.trim() && form.phone.trim() && form.email.trim() && form.address.trim()
+
+  const fullPhone = form.phone
 
   function handleChange(field) {
     return (e) => setForm((f) => ({ ...f, [field]: e.target.value }))
+  }
+
+  function handlePhoneChange(phone) {
+    setForm((f) => ({ ...f, phone }))
   }
 
   async function handlePlaceOrder() {
@@ -105,7 +113,7 @@ function CheckoutView() {
         body: JSON.stringify({
           customer: {
             name: form.name,
-            whatsapp: form.whatsapp.startsWith('+') ? form.whatsapp : `+91${form.whatsapp.replace(/\D/g, '')}`,
+            whatsapp: fullPhone,
             email: form.email,
             address: form.address,
           },
@@ -134,7 +142,7 @@ function CheckoutView() {
         prefill: {
           name: form.name,
           email: form.email,
-          contact: form.whatsapp,
+          contact: fullPhone,
         },
         theme: { color: '#b8933f' },
         handler: async function (response) {
@@ -153,7 +161,7 @@ function CheckoutView() {
             const verifyData = await verifyRes.json()
             if (!verifyRes.ok) throw new Error(verifyData.error || 'Verification failed.')
 
-            setSuccess({ name: form.name, whatsapp: form.whatsapp, orderId: data.orderId })
+            setSuccess({ name: form.name, whatsapp: fullPhone, orderId: data.orderId })
             clearCart()
           } catch (err) {
             setError('Payment received but verification failed. Please contact support.')
@@ -214,7 +222,7 @@ function CheckoutView() {
             <span>{formatPrice(totalPrice)}</span>
           </div>
           <div className="checkout-prebook-row pay-now-row">
-            <span>⚡ Pay Now (Pre-booking)</span>
+            <span>Pay Now (Pre-booking)</span>
             <span className="pay-now-val">{formatPrice(prebookingTotal)}</span>
           </div>
           <div className="checkout-prebook-row balance-row">
@@ -230,8 +238,13 @@ function CheckoutView() {
           <input type="text" value={form.name} onChange={handleChange('name')} placeholder="Your full name" />
         </label>
         <label className="checkout-field">
-          <span>WhatsApp Number</span>
-          <input type="tel" value={form.whatsapp} onChange={handleChange('whatsapp')} placeholder="+91 XXXXX XXXXX" />
+          <span>Phone Number</span>
+          <PhoneInput
+            className="phone-input-modern"
+            defaultCountry="in"
+            value={form.phone}
+            onChange={handlePhoneChange}
+          />
         </label>
         <label className="checkout-field">
           <span>Email</span>
@@ -255,26 +268,21 @@ function CheckoutView() {
         {loading ? 'Processing…' : `Pay ₹${prebookingTotal} to Pre-book`}
       </button>
 
-      <p className="checkout-secure-note">
-        🔒 Secured by Razorpay · ₹{PREBOOKING_PER_ITEM} per unique product
-      </p>
     </>
   )
 }
 
 // ── Drawer Shell ──────────────────────────────────────────────────────────────
 export default function CartDrawer() {
-  const { isOpen, isMinimized, view, totalItems, closeCart, minimizeCart } = useCart()
-  const open = isOpen && !isMinimized
+  const { isOpen, view, totalItems, closeCart } = useCart()
 
   return (
     <>
-      <div className={`cart-backdrop${open ? ' open' : ''}`} onClick={closeCart} />
-      <aside className={`cart-drawer${open ? ' open' : ''}`}>
+      <div className={`cart-backdrop${isOpen ? ' open' : ''}`} onClick={closeCart} />
+      <aside className={`cart-drawer${isOpen ? ' open' : ''}`}>
         <div className="cart-drawer-header">
           <h4>{view === 'checkout' ? 'Checkout' : `Your Cart${totalItems ? ` (${totalItems})` : ''}`}</h4>
           <div className="cart-drawer-controls">
-            <button type="button" onClick={minimizeCart} aria-label="Minimize cart">−</button>
             <button type="button" onClick={closeCart} aria-label="Close cart">×</button>
           </div>
         </div>
