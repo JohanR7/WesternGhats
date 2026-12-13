@@ -28,7 +28,7 @@ export default function Vision() {
       <div className="vision-bg" ref={bgRef} />
       <div className="inner">
         <Reveal as="div" className="eyebrow lt" style={{ position: 'relative', zIndex: 2 }}>
-          Mission
+          Our Story
         </Reveal>
         <Reveal
           as="h2"
@@ -36,9 +36,7 @@ export default function Vision() {
           className="display on-dark"
           style={{ position: 'relative', zIndex: 2 }}
         >
-          Built to Become India&rsquo;s
-          <br />
-          Most Trusted <em>Guardian of Forest Heritage</em>
+          The soul of the <em>forest</em>
         </Reveal>
         <Reveal
           as="div"
@@ -49,12 +47,12 @@ export default function Vision() {
         <Reveal
           as="p"
           delay={0.3}
-          className="vision-quote"
+          className="vision-body"
           style={{ position: 'relative', zIndex: 2 }}
         >
-          &ldquo;To become India&rsquo;s most trusted steward of forest-origin heritage —
-          preserving and sharing the unique flavors, traditions, and cultural knowledge of the
-          Atmranya with the world, for as long as they endure.&rdquo;
+          Atmranya comes from two Sanskrit words: <em>Atma</em>, the soul, and{' '}
+          <em>Aranya</em>, the forest. Everything we make begins there, with the wild and the
+          communities who have lived alongside it for generations.
         </Reveal>
         <Reveal as="div" delay={0.4} className="vision-cta">
           <Link to="/story" className="btn-gold">

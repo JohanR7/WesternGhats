@@ -32,13 +32,19 @@
   z-index: 2;
   margin-top: 44px;
 }
-.vision-quote {
-  font-family: var(--ff-d);
-  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+/* Short story teaser under the headline */
+.vision-body {
+  max-width: 640px;
+  margin: 0 auto;
+  font-family: var(--ff-b);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
   font-weight: var(--fw-body);
+  line-height: 1.75;
+  color: rgba(245, 240, 232, 0.88);
+}
+.vision-body em {
   font-style: italic;
-  line-height: 1.7;
-  color: rgba(245, 240, 232, 0.92);
+  color: var(--gold-lt);
 }
 
 @media (max-width: 900px) {
