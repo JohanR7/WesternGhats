@@ -1,0 +1,5 @@
+/* ── STORY PAGE (/story) ── */
+/* Clears the fixed navbar (76px tall). */
+.story-page {
+  padding-top: 76px;
+}

@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal'
 import { gsap, ScrollTrigger } from '../lib/gsap'
 
@@ -54,6 +55,11 @@ export default function Vision() {
           &ldquo;To become India&rsquo;s most trusted steward of forest-origin heritage —
           preserving and sharing the unique flavors, traditions, and cultural knowledge of the
           Atmranya with the world, for as long as they endure.&rdquo;
+        </Reveal>
+        <Reveal as="div" delay={0.4} className="vision-cta">
+          <Link to="/story" className="btn-gold">
+            Read our story
+          </Link>
         </Reveal>
       </div>
     </div>

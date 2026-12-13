@@ -1,16 +1,13 @@
+import { useEffect } from 'react'
+import { useLocation, useNavigationType } from 'react-router-dom'
 import CartButton from './components/CartButton'
-import CartDrawer from './components/CartDrawer'
 import Navbar from './components/Navbar'
-import { CartProvider } from './context/CartContext'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
-import About from './sections/About'
-import Community from './sections/Community'
+import { scrollToSection } from './lib/lenis'
 import Contact from './sections/Contact'
 import Footer from './sections/Footer'
 import Hero from './sections/Hero'
-import Operations from './sections/Operations'
 import Products from './sections/Products'
-import SupplyChain from './sections/SupplyChain'
 import Vision from './sections/Vision'
 
 function PageRule() {
@@ -18,33 +15,38 @@ function PageRule() {
 }
 
 function StorePage() {
+  const { hash } = useLocation()
+  const navType = useNavigationType()
   useSmoothScroll()
 
+  // Arriving from another page: jump to the section in the link (e.g. /#contact),
+  // otherwise start at the top. Refresh / back button keep the browser's own
+  // scroll position. Waits a frame so the pinned Products spacer exists.
+  useEffect(() => {
+    if (!hash && navType !== 'PUSH') return
+    const id = requestAnimationFrame(() => {
+      if (hash) scrollToSection(hash, { immediate: true })
+      else window.scrollTo(0, 0)
+    })
+    return () => cancelAnimationFrame(id)
+  }, [hash, navType])
+
   return (
-    <CartProvider>
+    <>
       <Navbar />
       <div className="wg-page">
         <Hero />
         <Products />
         <PageRule />
 
-        <About />
         <Vision />
-        <PageRule />
-
-        <Community />
-        <Operations />
-        <PageRule />
-
-        <SupplyChain />
 
         <Contact />
         <Footer />
       </div>
 
       <CartButton />
-      <CartDrawer />
-    </CartProvider>
+    </>
   )
 }
 

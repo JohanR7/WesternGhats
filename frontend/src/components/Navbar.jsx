@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { LOGOS } from '../lib/brand'
 import { scrollToSection } from '../lib/lenis'
 
 const LEFT_LINKS = [
-  { label: 'About', href: '#about' },
+  { label: 'About', to: '/story' }, // separate page
   { label: 'Contact Us', href: '#contact' },
 ]
 
@@ -45,7 +46,10 @@ function AuthButton({ className = '' }) {
   )
 }
 
-export default function Navbar() {
+// solid: always use the filled (scrolled) look — for pages without a dark hero.
+export default function Navbar({ solid = false }) {
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [logoError, setLogoError] = useState(false)
@@ -72,18 +76,29 @@ export default function Navbar() {
   function handleNavClick(e, href) {
     e.preventDefault()
     setMenuOpen(false)
+    // Sections live on the store page; from any other page, go there first.
+    if (pathname !== '/') {
+      navigate(`/${href}`)
+      return
+    }
     scrollToSection(href)
   }
 
   function renderLinks(links) {
-    return links.map((link) => (
-      <a key={link.href} href={link.href} onClick={(e) => handleNavClick(e, link.href)}>
-        {link.label}
-      </a>
-    ))
+    return links.map((link) =>
+      link.to ? (
+        <Link key={link.to} to={link.to}>
+          {link.label}
+        </Link>
+      ) : (
+        <a key={link.href} href={link.href} onClick={(e) => handleNavClick(e, link.href)}>
+          {link.label}
+        </a>
+      ),
+    )
   }
 
-  const navClass = ['site-nav', scrolled && 'scrolled', menuOpen && 'menu-open'].filter(Boolean).join(' ')
+  const navClass = ['site-nav', (scrolled || solid) && 'scrolled', menuOpen && 'menu-open'].filter(Boolean).join(' ')
 
   return (
     <header className={navClass}>
