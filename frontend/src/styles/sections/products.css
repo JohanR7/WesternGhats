@@ -1,38 +1,182 @@
 /* ── PRODUCTS ── */
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+.products {
+  background: var(--cream);
+  /* Land exactly at the start of the pinned area (Lenis honours this). */
+  scroll-margin-top: 0;
 }
-.product-grid.discovery {
-  grid-template-columns: repeat(auto-fit, minmax(240px, 340px));
-  justify-content: center;
-  margin-top: 20px;
+
+/* ═══════════════════════════════════════════════════════════
+   BEST SELLERS
+   Default layout (phones + reduced motion): intro heading, then
+   two rows that swipe sideways. Desktop with motion gets
+   .products.is-horizontal (set by Products.jsx) — see below.
+   ═══════════════════════════════════════════════════════════ */
+.bs-pin {
+  padding: 108px 0 48px; /* top clears the fixed navbar */
 }
-.discovery-title {
+.bs-track {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Intro: "Take a look at our best sellers →" */
+.bs-intro {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 24px;
+}
+.bs-intro-title {
   font-family: var(--ff-d);
-  font-size: 1.5rem;
-  font-weight: var(--fw-subhead);
+  font-size: clamp(2rem, 5.2vw, 3.8rem);
+  font-weight: var(--fw-header);
+  line-height: 1.08;
   color: var(--forest);
-  text-align: center;
-  margin-top: 64px;
 }
+.bs-intro-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.bs-intro-arrow {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  color: var(--gold);
+  animation: bs-nudge 1.6s ease-in-out infinite;
+}
+@keyframes bs-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bs-intro-arrow {
+    animation: none;
+  }
+}
+
+/* Rows */
+.bs-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.bs-row-label {
+  font-family: var(--ff-b);
+  font-size: 0.68rem;
+  font-weight: var(--fw-subhead);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 0 24px;
+  margin-bottom: 12px;
+}
+.bs-row-items {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 24px;
+  padding: 4px 24px 12px;
+  scrollbar-width: none;
+}
+.bs-row-items::-webkit-scrollbar {
+  display: none;
+}
+.bs-row-items .p-card {
+  flex: 0 0 min(82vw, 420px);
+  min-height: 190px;
+  scroll-snap-align: start;
+}
+
+/* Reduced-motion desktop: same swipe layout, desktop gutters */
+@media (min-width: 901px) {
+  .bs-intro,
+  .bs-row-label {
+    padding: 0 80px;
+  }
+  .bs-row-items {
+    padding: 4px 80px 12px;
+    scroll-padding-left: 80px;
+  }
+}
+
+/* ── Desktop: pinned, scrolls sideways ── */
+.products.is-horizontal .bs-pin {
+  height: 100vh;
+  padding: 0;
+  overflow: hidden;
+}
+.products.is-horizontal .bs-track {
+  flex-direction: row;
+  align-items: center;
+  gap: 72px;
+  width: max-content;
+  height: 100%;
+  padding: 76px 80px 0; /* top = navbar height; right = breathing room at the end */
+}
+.products.is-horizontal .bs-intro {
+  flex-direction: column;
+  align-items: flex-start;
+  width: min(38vw, 520px);
+  padding: 0;
+}
+.products.is-horizontal .bs-rows {
+  /* Two rows share the height under the navbar; capped for tall screens. */
+  --bs-row-h: min(calc((100vh - 76px - 64px - 24px) / 2), 400px);
+  gap: 24px;
+}
+.products.is-horizontal .bs-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: var(--bs-row-h);
+}
+.products.is-horizontal .bs-row-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 0;
+  margin: 0;
+}
+.products.is-horizontal .bs-row-items {
+  height: 100%;
+  overflow: visible;
+  padding: 0;
+  gap: 24px;
+}
+.products.is-horizontal .bs-row-items .p-card {
+  flex: 0 0 auto;
+  width: clamp(380px, 32vw, 480px);
+  height: 100%;
+  min-height: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CARDS (shared) — image fills the card, details overlaid at the
+   bottom. Variants below only set size and type scale.
+   ═══════════════════════════════════════════════════════════ */
 .p-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   background: var(--ivory);
   border-radius: 2px;
   overflow: hidden;
   transition: transform 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.32s;
 }
 .p-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 32px 64px rgba(31, 53, 37, 0.18);
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px rgba(31, 53, 37, 0.16);
 }
 .p-img-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  display: block;
 }
 .p-img-wrap .p-img {
   position: absolute;
@@ -43,18 +187,23 @@
   display: block;
 }
 .p-card-body {
-  padding: 18px 20px 22px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 48px 22px 20px;
+  background: linear-gradient(to top, rgba(8, 18, 10, 0.82) 0%, rgba(8, 18, 10, 0.55) 60%, transparent 100%);
 }
 .p-card-body h4 {
   font-family: var(--ff-d);
   font-size: 1.25rem;
   font-weight: var(--fw-subhead);
-  color: var(--forest);
+  color: var(--cream);
   line-height: 1.2;
 }
 .p-card-body p {
   font-size: 0.78rem;
-  color: var(--text-soft);
+  color: rgba(245, 240, 232, 0.75);
   margin-top: 5px;
   line-height: 1.5;
 }
@@ -66,43 +215,81 @@
 }
 .p-card-size {
   font-size: 0.72rem;
-  color: var(--text-soft);
+  color: rgba(245, 240, 232, 0.75);
   letter-spacing: 0.02em;
 }
 .p-card-price {
   font-family: var(--ff-d);
   font-size: 1.15rem;
   font-weight: var(--fw-subhead);
-  color: var(--text-dark);
+  color: var(--cream);
 }
+/* Frosted-glass pill button */
 .p-add-btn {
-  width: 100%;
+  align-self: flex-start;
   margin-top: 14px;
-  padding: 11px 0;
-  background: var(--forest);
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 240, 232, 0.35);
+  background: rgba(245, 240, 232, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--cream);
   font-family: var(--ff-b);
   font-size: 0.72rem;
   font-weight: var(--fw-subhead);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  border: none;
-  border-radius: 2px;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 .p-add-btn:hover {
   background: var(--gold);
+  border-color: var(--gold);
   color: var(--forest);
 }
 
+/* Bundle card: bigger container + larger type.
+   Shape set by aspect-ratio (the best-seller cards get theirs from the track). */
+.p-card--bundle {
+  aspect-ratio: 4 / 3;
+}
+.p-card--bundle .p-card-body {
+  padding: 72px 30px 28px;
+}
+.p-card--bundle .p-card-body h4 {
+  font-size: 1.6rem;
+}
+.p-card--bundle .p-card-body p {
+  font-size: 0.88rem;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BUNDLES — Discovery Sets
+   ═══════════════════════════════════════════════════════════ */
+.bundles {
+  padding: 100px 80px;
+}
+.bundles-head {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.bundle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
 @media (max-width: 1100px) {
-  .product-grid {
-    grid-template-columns: repeat(3, 1fr);
+  .bundles {
+    padding: 90px 40px;
   }
 }
 @media (max-width: 900px) {
-  .product-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .bundles {
+    padding: 72px 24px;
+  }
+  .bundle-grid {
+    grid-template-columns: 1fr;
   }
 }

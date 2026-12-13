@@ -12,11 +12,9 @@
 
 /* Page sections */
 @import './sections/hero.css';
-@import './sections/stats-band.css';
 @import './sections/about.css';
 @import './sections/vision.css';
 @import './sections/products.css';
-@import './components/tagline-banner.css';
 @import './sections/supply-chain.css';
 @import './sections/community.css';
 @import './sections/operations.css';

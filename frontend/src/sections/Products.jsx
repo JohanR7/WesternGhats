@@ -1,6 +1,7 @@
+import { useLayoutEffect, useRef } from 'react'
 import Reveal from '../components/Reveal'
-import RevealGroup from '../components/RevealGroup'
 import { useCart } from '../context/CartContext'
+import { gsap } from '../lib/gsap'
 
 const PICKLES = [
   {
@@ -69,11 +70,23 @@ const DISCOVERY = [
   },
 ]
 
-function ProductCard({ id, name, desc, size, price, image }) {
+// Best-seller rows: honey on top, pickles below.
+const ROWS = [
+  { label: 'Honey', items: HONEY },
+  { label: 'Pickles', items: PICKLES },
+]
+
+// The pinned horizontal scroll runs only on desktop, and only when the visitor
+// hasn't asked for reduced motion. Everywhere else the rows are swipeable.
+const HORIZONTAL_QUERY = '(min-width: 901px) and (prefers-reduced-motion: no-preference)'
+
+// Same full-image card everywhere; variant only changes size/type scale
+// ('row' = best-seller track, 'bundle' = Discovery Sets).
+function ProductCard({ variant = 'row', id, name, desc, size, price, image }) {
   const { addItem } = useCart()
 
   return (
-    <div className="p-card">
+    <div className={`p-card p-card--${variant}`}>
       <div className="p-img-wrap">
         <img className="p-img" src={image} alt={name} loading="eager" />
       </div>
@@ -97,45 +110,90 @@ function ProductCard({ id, name, desc, size, price, image }) {
 }
 
 export default function Products() {
+  const sectionRef = useRef(null)
+  const pinRef = useRef(null)
+  const trackRef = useRef(null)
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current
+    const pin = pinRef.current
+    const track = trackRef.current
+    const mm = gsap.matchMedia()
+
+    mm.add(HORIZONTAL_QUERY, () => {
+      // Switch the CSS to the side-by-side layout before measuring it.
+      section.classList.add('is-horizontal')
+
+      // How far the track must travel so its last column ends on screen.
+      const distance = () => Math.max(0, track.scrollWidth - pin.clientWidth)
+
+      gsap.to(track, {
+        x: () => -distance(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: pin,
+          start: 'top top',
+          end: () => `+=${distance()}`,
+          pin: true,
+          scrub: true,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+        },
+      })
+
+      return () => section.classList.remove('is-horizontal')
+    })
+
+    return () => mm.revert()
+  }, [])
+
   return (
-    <div className="section-wrap cream" id="products">
-      <div className="inner">
-        <Reveal>
-          <div className="eyebrow">Heritage Collection</div>
-          <h2 className="display">
-            Three Living Traditions.
-            <br />
-            <em>One Growing Archive.</em>
-          </h2>
-          <div className="rule" />
-          <p className="body-text">
-            Each collection builds on the trust, relationships, and craft of the one before it
-            — widening the circle of traditions we can help preserve, and the number of
-            families whose knowledge is honoured.
-          </p>
-        </Reveal>
+    <section className="products" id="products" ref={sectionRef}>
+      {/* Best sellers — pinned + scrolls sideways on desktop, swipeable rows elsewhere */}
+      <div className="bs-pin" ref={pinRef}>
+        <div className="bs-track" ref={trackRef}>
+          <Reveal className="bs-intro">
+            <h2 className="bs-intro-title">
+              Take a look at our <em>best sellers</em>
+            </h2>
+            <span className="bs-intro-arrow" aria-hidden="true">
+              →
+            </span>
+          </Reveal>
 
-        <RevealGroup className="product-grid" y={20} style={{ marginTop: 48 }}>
-          {PICKLES.map((p) => (
-            <ProductCard key={p.id} {...p} />
-          ))}
-        </RevealGroup>
-
-        <RevealGroup className="product-grid" y={20} style={{ marginTop: 20 }}>
-          {HONEY.map((p) => (
-            <ProductCard key={p.id} {...p} />
-          ))}
-        </RevealGroup>
-
-        <Reveal as="h3" className="discovery-title">
-          Discovery Set
-        </Reveal>
-        <RevealGroup className="product-grid discovery" y={20}>
-          {DISCOVERY.map((p) => (
-            <ProductCard key={p.id} {...p} />
-          ))}
-        </RevealGroup>
+          <div className="bs-rows">
+            {ROWS.map((row) => (
+              <div className="bs-row" key={row.label}>
+                <h3 className="bs-row-label">{row.label}</h3>
+                <div className="bs-row-items">
+                  {row.items.map((p) => (
+                    <ProductCard key={p.id} {...p} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-    </div>
+
+      {/* Bundles — regular vertical scroll, two containers side by side */}
+      <div className="bundles">
+        <div className="inner">
+          <Reveal className="bundles-head">
+            <div className="eyebrow">Try them all</div>
+            <h2 className="display">
+              Discovery <em>Sets</em>
+            </h2>
+          </Reveal>
+          <div className="bundle-grid">
+            {DISCOVERY.map((p, i) => (
+              <Reveal key={p.id} delay={i * 0.1}>
+                <ProductCard variant="bundle" {...p} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }
